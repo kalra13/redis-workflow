@@ -6,7 +6,10 @@ import org.springframework.cache.Cache;
 import org.springframework.cache.interceptor.CacheErrorHandler;
 
 @Slf4j
-// Just logging & fallback to retrieve from db
+/**
+ * Custom {@link CacheErrorHandler} that logs Redis cache errors
+ * and allows the application to gracefully fallback to database access.
+ */
 public class CustomCacheHandler implements CacheErrorHandler {
 
     @Override

@@ -7,6 +7,9 @@ import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
 
+/**
+ * Composite key for {@link LegEntity} consisting of well GUID and leg ID.
+ */
 @Data
 @AllArgsConstructor
 @NoArgsConstructor

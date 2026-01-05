@@ -9,6 +9,12 @@ import org.springframework.data.redis.connection.RedisStandaloneConfiguration;
 import org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory;
 
 
+/**
+ * Configures Redis connectivity for the application.
+ * <p>
+ * Uses Lettuce client with host and port resolved from environment variables
+ * {@code REDIS_HOST} and {@code REDIS_PORT} (defaults: {@code localhost:6379}).
+ */
 @Configuration
 public class RedisConfig {
 
@@ -22,6 +28,11 @@ public class RedisConfig {
     }
 
 
+    /**
+     * Creates a {@link RedisConnectionFactory} backed by Lettuce.
+     *
+     * @return a connection factory for Redis
+     */
     @Bean
     public RedisConnectionFactory redisConnectionFactory() {
         RedisConfiguration configuration = new RedisStandaloneConfiguration(host, port);
